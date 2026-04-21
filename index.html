@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APA Evidence Simulation — Module 6: Evidence Stewardship</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --panel:#ffffff;
+      --panel-alt:#eef3f9;
+      --line:#d7e0ec;
+      --text:#1f2a37;
+      --muted:#5b6b7f;
+      --accent:#2f6fed;
+      --accent-dark:#1f4fb3;
+      --green:#1f8f5f;
+      --green-bg:#eaf7f1;
+      --red:#c53b3b;
+      --red-bg:#fdeeee;
+      --gold:#b8860b;
+      --badge-locked:#dfe6f1;
+      --badge-earned:#223a5e;
+      --shadow:0 8px 24px rgba(31,42,55,.08);
+      --radius:16px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    .app{
+      max-width:1100px;
+      margin:0 auto;
+      padding:24px 16px 48px;
+    }
+
+    .screen{display:none}
+    .screen.active{display:block}
+
+    .topbar{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:20px 22px;
+      margin-bottom:18px;
+    }
+
+    .eyebrow{
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:8px;
+    }
+
+    h1{
+      font-size:30px;
+      margin:0 0 8px 0;
+      line-height:1.15;
+    }
+
+    h2{
+      font-size:22px;
+      margin:0 0 10px 0;
+      line-height:1.2;
+    }
+
+    h3{
+      font-size:18px;
+      margin:0 0 8px 0;
+    }
+
+    p{margin:0 0 12px 0}
+    .muted{color:var(--muted)}
+
+    .lifecycle{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:14px;
+    }
+
+    .step{
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.03em;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:var(--panel-alt);
+      color:var(--muted);
+    }
+
+    .step.active{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+    }
+
+    .briefing-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:16px;
+      margin:18px 0;
+    }
+
+    .concept-card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      min-height:100%;
+    }
+
+    .concept-icon{
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      background:var(--panel-alt);
+      margin-bottom:12px;
+    }
+
+    .concept-card ul{
+      margin:8px 0 0 18px;
+      padding:0;
+      color:var(--muted);
+    }
+
+    .concept-card li{margin-bottom:4px}
+
+    .reminder{
+      margin-top:12px;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .principle{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-left:5px solid var(--accent);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      margin:8px 0 18px;
+    }
+
+    .decision-rule{
+      background:#f7faff;
+      border:1px solid #cfe0ff;
+      border-radius:14px;
+      padding:16px;
+      margin-top:14px;
+    }
+
+    .decision-rule ol{
+      margin:8px 0 0 20px;
+      padding:0;
+    }
+
+    .decision-rule li{margin-bottom:6px}
+
+    .button-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:none;
+      border-radius:12px;
+      padding:12px 18px;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      transition:transform .08s ease, background .15s ease;
+    }
+
+    button:active{transform:translateY(1px)}
+
+    .primary{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    .primary:hover{background:var(--accent-dark)}
+
+    .secondary{
+      background:var(--panel-alt);
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+
+    .secondary:hover{background:#e4ebf5}
+
+    .layout{
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) 300px;
+      gap:18px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .panel-body{padding:22px}
+
+    .module-overview{margin-bottom:18px}
+
+    .case-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    .status-pill{
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      padding:7px 10px;
+      border-radius:999px;
+      background:var(--panel-alt);
+      color:var(--muted);
+      border:1px solid var(--line);
+      white-space:nowrap;
+    }
+
+    .label{
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .statement-box{
+      background:var(--panel-alt);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:16px;
+      margin-bottom:18px;
+    }
+
+    .case-structure{
+      display:grid;
+      gap:10px;
+    }
+
+    .case-row{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px 14px;
+    }
+
+    .case-row-label{
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:6px;
+    }
+
+    .case-row p{margin:0}
+
+    .question-row{
+      border-left:4px solid var(--accent);
+      background:#f7faff;
+    }
+
+    .options{
+      display:grid;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .option{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      cursor:pointer;
+    }
+
+    .option:hover{
+      border-color:#b9c9e2;
+      background:#fafcff;
+    }
+
+    .option.selected{
+      border-color:var(--accent);
+      background:#f2f7ff;
+    }
+
+    .option-letter{
+      width:28px;
+      height:28px;
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--panel-alt);
+      color:var(--accent);
+      font-weight:700;
+      flex:0 0 28px;
+      margin-top:2px;
+    }
+
+    .feedback{
+      display:none;
+      border-radius:14px;
+      padding:16px;
+      margin-top:14px;
+    }
+
+    .feedback.show{display:block}
+
+    .feedback.correct{
+      background:var(--green-bg);
+      border:1px solid #bfe4d2;
+    }
+
+    .feedback.incorrect{
+      background:var(--red-bg);
+      border:1px solid #f0c4c4;
+    }
+
+    .feedback .title{
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .feedback p:last-child{margin-bottom:0}
+
+    .feedback-example{
+      margin-top:14px;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,.08);
+      background:rgba(255,255,255,.72);
+    }
+
+    .feedback-example .example-label{
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:6px;
+    }
+
+    .feedback-example .example-why{
+      margin-top:10px;
+    }
+
+    .sidebar-card{
+      padding:18px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .sidebar-card:last-child{border-bottom:none}
+
+    .progress-track{
+      width:100%;
+      height:12px;
+      background:var(--panel-alt);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      margin-top:10px;
+    }
+
+    .progress-fill{
+      height:100%;
+      width:0%;
+      background:var(--accent);
+      transition:width .25s ease;
+    }
+
+    .badge{
+      border-radius:16px;
+      padding:18px;
+      text-align:center;
+      background:var(--badge-locked);
+      border:1px solid #ccd7e7;
+      transition:all .25s ease;
+    }
+
+    .badge.earned{
+      background:var(--badge-earned);
+      border-color:var(--gold);
+      color:#fff;
+    }
+
+    .badge-icon{
+      font-size:32px;
+      margin-bottom:8px;
+    }
+
+    .badge-title{
+      font-weight:700;
+      margin-bottom:6px;
+    }
+
+    .badge-sub{
+      font-size:14px;
+      color:inherit;
+      opacity:.9;
+    }
+
+    .log-panel{
+      display:none;
+      margin-top:18px;
+    }
+
+    .log-panel.show{display:block}
+
+    textarea{
+      width:100%;
+      min-height:150px;
+      resize:vertical;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px;
+      font:inherit;
+      color:var(--text);
+      background:#fff;
+    }
+
+    textarea:focus{
+      outline:2px solid #c8dafc;
+      border-color:var(--accent);
+    }
+
+    .verify-box{
+      display:none;
+      margin-top:16px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:18px;
+      background:var(--panel-alt);
+    }
+
+    .verify-box.show{display:block}
+
+    .score{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+
+    .diagnostic-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-bottom:14px;
+    }
+
+    .diag{
+      border-radius:14px;
+      padding:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:14px;
+      font-weight:700;
+      min-height:78px;
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+    }
+
+    .diag-symbol{
+      font-size:18px;
+      line-height:1;
+      font-weight:700;
+      margin-top:1px;
+      flex:0 0 auto;
+    }
+
+    .diag.pass{
+      color:var(--green);
+      border-color:#bfe4d2;
+      background:var(--green-bg);
+    }
+
+    .diag.fail{
+      color:var(--red);
+      border-color:#f0c4c4;
+      background:var(--red-bg);
+    }
+
+    .verify-message{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .revision-note{
+      margin-top:10px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+    }
+
+    .model-box{
+      display:none;
+      margin-top:18px;
+      background:#fcfefe;
+      border:1px solid #cfe5d8;
+      border-left:6px solid var(--green);
+      border-radius:14px;
+      padding:18px;
+      box-shadow:0 4px 16px rgba(31,143,95,.06);
+    }
+
+    .model-box.show{display:block}
+
+    .transfer-box{
+      display:none;
+      margin-top:14px;
+      background:#f7faff;
+      border:1px solid #cfe0ff;
+      border-radius:14px;
+      padding:16px;
+    }
+
+    .transfer-box.show{display:block}
+
+    .annotation-box{
+      display:none;
+      margin-top:14px;
+      background:#fffef8;
+      border:1px solid #f0e1a8;
+      border-left:6px solid var(--gold);
+      border-radius:14px;
+      padding:18px;
+    }
+
+    .annotation-box.show{display:block}
+
+    .annotation-chain{
+      display:grid;
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .annotation-row{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px 14px;
+    }
+
+    .annotation-row strong{
+      color:var(--accent);
+    }
+
+    .annotation-list{
+      margin:0;
+      padding-left:18px;
+      color:var(--text);
+    }
+
+    .annotation-list li{
+      margin-bottom:8px;
+    }
+
+    .mini-note{
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .hidden{display:none!important}
+
+    @media (max-width: 900px){
+      .layout{grid-template-columns:1fr}
+      .diagnostic-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <section id="introScreen" class="screen active">
+      <div class="topbar">
+        <div class="eyebrow">Clinical Evidence Management System</div>
+        <h1>Module 6 — Evidence Stewardship</h1>
+        <p class="muted">
+          At this final stage, the writer is responsible for the
+          <strong>integrity of the full evidence chain</strong>—from claim, to source, to citation, to reasoning.
+        </p>
+        <p class="muted">
+          A paragraph can look polished and still fail as evidence-based writing if the claim is weak, the source is inappropriate,
+          the citation is unclear, or the reasoning does not justify the conclusion.
+        </p>
+        <p class="muted">
+          <strong>Evidence stewardship is professional accountability.</strong> In healthcare writing, readers must be able to trust not only that a source appears, but that the entire chain of evidence is credible, traceable, and responsibly used.
+        </p>
+        <p class="muted">
+          In this module, you will review full evidence chains and determine what part of the documentation process is most compromised.
+        </p>
+
+        <div class="lifecycle">
+          <div class="step">Triage</div>
+          <div class="step">Source Intake</div>
+          <div class="step">Documentation</div>
+          <div class="step">Citation Signals</div>
+          <div class="step">Integration</div>
+          <div class="step active">Stewardship</div>
+        </div>
+      </div>
+
+      <div class="topbar">
+        <div class="eyebrow">What Evidence Stewardship Does</div>
+        <p class="muted">
+          Stewardship means auditing the full path of evidence and judging whether the writing is responsibly built from start to finish.
+        </p>
+
+        <div class="decision-rule">
+          <div class="eyebrow">Evidence Stewardship Check</div>
+          <p class="muted">Use this quick rule during the cases.</p>
+          <ol>
+            <li>Is the claim supportable and appropriately framed?</li>
+            <li>Is the source credible, relevant, and traceable?</li>
+            <li>Does the paragraph use the evidence responsibly in a way readers can trust?</li>
+          </ol>
+        </div>
+
+        <div class="briefing-grid">
+          <div class="concept-card">
+            <div class="concept-icon">✅</div>
+            <h3>Verification of Knowledge</h3>
+            <p class="muted">A source should actually verify the clinical point being made.</p>
+            <ul>
+              <li>supportable claim</li>
+              <li>accurate use of evidence</li>
+              <li>no overstating the source</li>
+            </ul>
+            <div class="reminder"><strong>Reminder:</strong> A citation does not automatically make a claim trustworthy.</div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-icon">⚖️</div>
+            <h3>Professional Responsibility</h3>
+            <p class="muted">Writers are responsible for using evidence carefully when making healthcare recommendations.</p>
+            <ul>
+              <li>responsible communication</li>
+              <li>clear accountability</li>
+              <li>ethical source use</li>
+            </ul>
+            <div class="reminder"><strong>Reminder:</strong> Weak documentation is not just a style issue; it is a professional one.</div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-icon">🏥</div>
+            <h3>Evidence-Based Care</h3>
+            <p class="muted">The chain should support safe, credible, evidence-based communication in healthcare settings.</p>
+            <ul>
+              <li>recommendations need support</li>
+              <li>poor support has consequences</li>
+              <li>care communication must be grounded</li>
+            </ul>
+            <div class="reminder"><strong>Reminder:</strong> Evidence failures can weaken trust in clinical recommendations.</div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-icon">🧾</div>
+            <h3>Credibility and Traceability</h3>
+            <p class="muted">Readers should be able to tell where information came from and whether the evidence chain holds together.</p>
+            <ul>
+              <li>credible source</li>
+              <li>traceable documentation</li>
+              <li>usable evidence chain</li>
+            </ul>
+            <div class="reminder"><strong>Reminder:</strong> Strong stewardship makes evidence easier to verify and trust.</div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-icon">🔍</div>
+            <h3>Full-Chain Audit</h3>
+            <p class="muted">This module asks you to review the whole process rather than a single isolated move.</p>
+            <ul>
+              <li>claim</li>
+              <li>source</li>
+              <li>citation</li>
+              <li>integration</li>
+            </ul>
+            <div class="reminder"><strong>Reminder:</strong> Stewardship means checking whether the full chain is coherent and responsible.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="eyebrow">Key Principle</div>
+        <p>
+          Strong evidence writing depends on the integrity of the full evidence chain.
+          Good stewardship means that claims are supportable, sources are credible, documentation is traceable, and reasoning is professionally responsible.
+        </p>
+      </div>
+
+      <p class="muted">When you are ready, begin the evidence stewardship audit and review each full-chain problem.</p>
+
+      <div class="button-row">
+        <button class="primary" id="beginBtn">Begin Evidence Stewardship Audit</button>
+      </div>
+    </section>
+
+    <section id="activityScreen" class="screen">
+      <div class="topbar">
+        <div class="eyebrow">Clinical Evidence Management System</div>
+        <h1>Module 6 — Evidence Stewardship</h1>
+        <p class="muted module-overview">
+          In this module, you will evaluate whether a full evidence chain is credible, traceable, and responsibly used.
+          Your task is to decide what part of the evidence process is most compromised in each case.
+        </p>
+
+        <div class="lifecycle">
+          <div class="step">Triage</div>
+          <div class="step">Source Intake</div>
+          <div class="step">Documentation</div>
+          <div class="step">Citation Signals</div>
+          <div class="step">Integration</div>
+          <div class="step active">Stewardship</div>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div>
+          <div class="panel">
+            <div class="panel-body">
+              <div class="case-header">
+                <div>
+                  <div class="eyebrow">Module 6 Case</div>
+                  <h2 id="caseTitle">Case 6.1 — Stewardship Audit</h2>
+                </div>
+                <div class="status-pill" id="caseStatus">Active</div>
+              </div>
+
+              <div class="label">Full Evidence Chain Review</div>
+              <div class="statement-box" id="casePrompt"></div>
+
+              <div class="label">Diagnostic Options</div>
+              <div class="options" id="options"></div>
+
+              <div class="button-row">
+                <button class="primary" id="checkBtn">Run Diagnostic</button>
+                <button class="secondary hidden" id="nextBtn">Next Case</button>
+              </div>
+
+              <div class="feedback" id="feedback"></div>
+            </div>
+          </div>
+
+          <div class="panel log-panel" id="logPanel">
+            <div class="panel-body">
+              <div class="eyebrow">Case Documentation Log</div>
+              <h2>Evidence Stewardship Note</h2>
+              <p class="muted">
+                Explain <strong>why accurate evidence documentation is a professional responsibility in healthcare communication.</strong>
+              </p>
+
+              <div class="label">Documentation Note</div>
+              <textarea id="noteField" placeholder="Write your note here before running protocol verification."></textarea>
+
+              <div class="button-row" style="margin-top:12px;">
+                <button class="primary" id="verifyBtn">Run Protocol Verification</button>
+              </div>
+
+              <div class="verify-box" id="verifyBox">
+                <div class="score" id="scoreLine"></div>
+                <div class="diagnostic-grid" id="diagnosticGrid"></div>
+                <div class="verify-message" id="verifyMessage"></div>
+                <div class="revision-note hidden" id="revisionNote"></div>
+
+                <div class="model-box" id="modelBox">
+                  <div class="eyebrow">Model Documentation Statement</div>
+                  <p>
+                    Accurate evidence documentation is a professional responsibility in healthcare communication because readers need to be able to verify claims, evaluate the credibility of the source, and understand how evidence supports clinical recommendations. When the evidence chain is weak or unclear, the writing may appear less trustworthy and may undermine evidence-based care. Strong documentation supports accountability, traceability, and responsible professional judgment.
+                  </p>
+                </div>
+
+                <div class="annotation-box" id="annotationBox">
+                  <div class="eyebrow">Successful Evidence Chain Example</div>
+                  <div class="annotation-chain">
+                    <div class="annotation-row"><strong>Claim:</strong> “Hospitals should include teach-back in discharge education for high-risk patients.”</div>
+                    <div class="annotation-row"><strong>Source cue and evidence:</strong> “Garcia et al. (2023) found that patients who received teach-back were more likely to correctly explain discharge instructions and medication use.”</div>
+                    <div class="annotation-row"><strong>Reasoning:</strong> “This finding suggests that teach-back can strengthen patient understanding at discharge, making the recommendation more evidence-based and more defensible.”</div>
+                    <div class="annotation-row"><strong>Stewardship value:</strong> “The claim is supportable, the source is traceable, and the paragraph shows how the evidence justifies the recommendation.”</div>
+                  </div>
+                  <ul class="annotation-list">
+                    <li><strong>Verification:</strong> The source actually supports the claim being made.</li>
+                    <li><strong>Credibility:</strong> The evidence is presented as a study finding rather than as unsupported opinion.</li>
+                    <li><strong>Traceability:</strong> Readers can identify where the information came from.</li>
+                    <li><strong>Responsibility:</strong> The recommendation is grounded in evidence rather than assertion alone.</li>
+                  </ul>
+                </div>
+
+                <div class="transfer-box" id="transferBox">
+                  <div class="eyebrow">Transfer Forward</div>
+                  <p>
+                    <strong>When writing:</strong> Audit the entire chain—claim, source, citation, and reasoning—to make sure readers can verify the evidence and trust the recommendation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="panel">
+            <div class="sidebar-card">
+              <div class="eyebrow">Progress</div>
+              <div id="progressText">0 of 6 cases completed</div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="eyebrow">Badge</div>
+              <div class="badge" id="badgeCard">
+                <div class="badge-icon">🏅</div>
+                <div class="badge-title" id="badgeTitle">Evidence Steward Certification</div>
+                <div class="badge-sub" id="badgeSub">
+                  Locked until evidence stewardship note reaches 75% competency.
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="eyebrow">Stewardship Check</div>
+              <div class="mini-note">
+                <strong>1.</strong> Is the claim supportable and responsibly framed?<br />
+                <strong>2.</strong> Is the source credible and traceable?<br />
+                <strong>3.</strong> Does the full evidence chain justify reader trust?
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="eyebrow">Module Focus</div>
+              <div class="mini-note">
+                Learn how to evaluate the integrity of the full evidence chain in healthcare writing.
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const cases = [
+      {
+        title: "Case 6.1 — Stewardship Audit",
+        prompt: {
+          situation: "A student makes a clinical recommendation in a nursing paper and supports it with a casual health blog.",
+          written: "“All hospitalized patients should begin herbal sleep supplements immediately because better sleep improves healing. A wellness blog explains that natural remedies are safer than clinical sleep medications.”",
+          question: "What is most compromised in this evidence chain?"
+        },
+        options: [
+          "The evidence chain is strong because a source is present.",
+          "The most serious problem is the credibility and traceability of the evidence chain.",
+          "The paragraph mainly needs a stronger transition sentence.",
+          "The recommendation is acceptable because sleep is important."
+        ],
+        correct: 1,
+        rationale: "The paragraph makes a broad clinical recommendation, but the source is not presented as credible, scholarly, or traceable evidence appropriate for healthcare writing.",
+        implication: "In healthcare communication, weak or unverified sources can undermine trust in recommendations and weaken the integrity of the entire evidence chain.",
+        stabilizer: "The issue is not merely sentence style. The problem is that the evidence base itself is not credible enough for the claim.",
+        strongerVersion: "“Sleep conditions can affect inpatient recovery, but clinical recommendations should be grounded in credible evidence. Morris et al. (2020) found that interrupted sleep was associated with slower recovery and lower patient satisfaction, suggesting that hospitals should evaluate environmental factors affecting sleep before making care recommendations.”",
+        strongerWhy: "This version replaces a weak source with traceable evidence and avoids overstating the recommendation.",
+        incorrectFeedback: "Focus on whether the source would be appropriate to support a clinical recommendation in professional healthcare writing."
+      },
+      {
+        title: "Case 6.2 — Stewardship Audit",
+        prompt: {
+          situation: "A student cites a study correctly but overstates what the evidence proves.",
+          written: "“Garcia et al. (2023) found that patients who received teach-back better understood discharge instructions. Therefore, teach-back guarantees safe discharge for all patients.”",
+          question: "What is most compromised here?"
+        },
+        options: [
+          "The source is unusable because it is a study.",
+          "The most serious problem is verification of clinical knowledge.",
+          "The problem is mainly that the citation should be parenthetical.",
+          "The paragraph is strong because the source is recent."
+        ],
+        correct: 1,
+        rationale: "The source supports improved understanding of discharge instructions, but the paragraph overextends that finding into a guarantee of safety for all patients.",
+        implication: "Responsible evidence use requires claims that match what the source actually supports rather than overstating the evidence.",
+        stabilizer: "A correct citation does not fix a claim that goes beyond the evidence.",
+        strongerVersion: "“Garcia et al. (2023) found that patients who received teach-back better understood discharge instructions, suggesting that teach-back may strengthen discharge communication and support safer transitions from hospital to home.”",
+        strongerWhy: "This version stays within the bounds of what the source can reasonably support.",
+        incorrectFeedback: "Ask whether the recommendation matches the strength and scope of the evidence, or whether the paragraph exaggerates what the study shows."
+      },
+      {
+        title: "Case 6.3 — Stewardship Audit",
+        prompt: {
+          situation: "A student uses a relevant study and a clear citation but never explains why the evidence matters for patient care.",
+          written: "“Patients with interrupted sleep often report slower recovery and lower satisfaction (Morris et al., 2020). Hospitals should monitor sleep quality.”",
+          question: "What is most compromised in this full evidence chain?"
+        },
+        options: [
+          "The evidence-based care function is weakened because the recommendation is not fully justified.",
+          "Nothing important is missing because the citation is present.",
+          "The study should be removed to make the paragraph clearer.",
+          "The paragraph fails only because it uses a declarative claim."
+        ],
+        correct: 0,
+        rationale: "The evidence is relevant, but the paragraph does not explain how the finding supports the recommendation to monitor sleep quality in patient care.",
+        implication: "If the reasoning link is missing, the recommendation may not read as fully evidence-based even when a source is cited.",
+        stabilizer: "Stewardship requires not just source presence, but responsible explanation of how the source supports action.",
+        strongerVersion: "“Patients with interrupted sleep often report slower recovery and lower satisfaction (Morris et al., 2020), suggesting that hospitals should monitor sleep quality so clinicians can identify environmental or care-related barriers affecting recovery.”",
+        strongerWhy: "This version makes the evidence-to-recommendation link explicit, which strengthens the evidence-based care function of the paragraph.",
+        incorrectFeedback: "Focus on whether the source is merely present or whether the paragraph actually shows how the evidence justifies the recommendation."
+      },
+      {
+        title: "Case 6.4 — Stewardship Audit",
+        prompt: {
+          situation: "A student makes a medication-related recommendation but provides no source at all.",
+          written: "“Nurses should always advise patients to change the timing of their medication if they report nausea, since that adjustment usually solves the problem.”",
+          question: "What is most compromised in this paragraph?"
+        },
+        options: [
+          "The paragraph mainly needs a more formal tone.",
+          "Professional responsibility and accountability are most compromised.",
+          "The claim is acceptable because it sounds practical.",
+          "The paragraph is strong because it uses decisive language."
+        ],
+        correct: 1,
+        rationale: "The paragraph gives a healthcare-related recommendation without traceable support, which makes the advice professionally risky and undocumented.",
+        implication: "In healthcare communication, unsupported clinical guidance weakens accountability and can reduce trust in the writer’s judgment.",
+        stabilizer: "This is not only an APA problem. It is a professional responsibility problem because the writer is offering unsupported care guidance.",
+        strongerVersion: "“When patients report nausea related to medication use, nurses should respond using evidence-based guidance rather than assumption alone. Clinical recommendations about medication timing should be based on traceable sources and provider-approved protocols.”",
+        strongerWhy: "This version avoids unsupported clinical advice and frames the recommendation as a matter of accountable, evidence-based practice.",
+        incorrectFeedback: "Ask whether a recommendation affecting patient care can be responsibly made without any traceable evidence."
+      },
+      {
+        title: "Case 6.5 — Stewardship Audit",
+        prompt: {
+          situation: "A student includes a study finding and recommendation, but the paragraph never makes clear where the information came from or how the reader could verify it.",
+          written: "“Research shows that teach-back improves patient understanding, so hospitals should require it in every discharge interaction.”",
+          question: "What is most compromised here?"
+        },
+        options: [
+          "The main issue is credibility and traceability of the evidence chain.",
+          "The sentence is strong because it mentions research.",
+          "The paragraph fails only because it is too short.",
+          "The issue is mainly that a semicolon should be used."
+        ],
+        correct: 0,
+        rationale: "The paragraph gestures toward research, but it does not identify the source or provide a traceable evidence path readers can verify.",
+        implication: "Without clear attribution and traceability, even relevant evidence becomes harder to trust and evaluate in professional writing.",
+        stabilizer: "Readers need more than the word 'research.' They need an evidence chain they can actually follow.",
+        strongerVersion: "“Garcia et al. (2023) found that patients who received teach-back better understood discharge instructions, suggesting that hospitals should consider teach-back as a standard support strategy during discharge education.”",
+        strongerWhy: "This version gives the reader a clear source cue and a traceable path for evaluating the recommendation.",
+        incorrectFeedback: "Look for whether the reader could identify and verify the source, not just whether the paragraph sounds evidence-based."
+      },
+      {
+        title: "Case 6.6 — Stewardship Audit",
+        prompt: {
+          situation: "A student builds a paragraph that keeps the full evidence chain visible and supportable.",
+          written: "“Hospitals should include teach-back in discharge education for high-risk patients. Garcia et al. (2023) found that patients who received teach-back were more likely to correctly explain discharge instructions and medication use, suggesting that teach-back can strengthen patient understanding at discharge and make this recommendation more evidence-based.”",
+          question: "What is working most effectively in this evidence chain?"
+        },
+        options: [
+          "The paragraph keeps the full evidence chain credible, traceable, and supportable.",
+          "The paragraph works mainly because it uses a long sentence.",
+          "The recommendation is strong because it sounds confident.",
+          "The source is unnecessary because the recommendation seems reasonable."
+        ],
+        correct: 0,
+        rationale: "The paragraph keeps the claim, source, citation, and reasoning aligned so that readers can see what the source supports and why the recommendation is justified.",
+        implication: "In healthcare writing, strong stewardship helps readers trust both the evidence and the professional judgment built from it.",
+        stabilizer: "This is what effective evidence stewardship looks like: a supportable claim, a traceable source, and reasoning that stays within the evidence.",
+        incorrectFeedback: "Look at whether the full chain holds together—not just whether the sentence sounds polished or confident."
+      }
+    ];
+
+    const competencyChecks = [
+      {
+        key: "verification",
+        label: "Explains how documentation helps verify clinical knowledge",
+        terms: [
+          "verify", "verification", "supportable", "supported claim", "check the claim", "accurate claim",
+          "evidence supports", "back up the claim", "confirm", "clinical knowledge", "what the source supports"
+        ]
+      },
+      {
+        key: "professional",
+        label: "Connects documentation to professional responsibility or accountability",
+        terms: [
+          "professional", "responsibility", "accountability", "responsible", "ethical", "judgment",
+          "duty", "care communication", "professional communication", "accountable", "clinical responsibility"
+        ]
+      },
+      {
+        key: "evidencecare",
+        label: "Explains the connection to evidence-based care or consequences of weak documentation",
+        terms: [
+          "evidence-based", "evidence based", "patient care", "care", "clinical recommendation",
+          "recommendation", "consequence", "consequences", "trust", "unsafe", "safe", "weaken care",
+          "decision-making", "decision making", "clinical practice"
+        ]
+      },
+      {
+        key: "traceability",
+        label: "Explains credibility and traceability of the evidence chain",
+        terms: [
+          "credible", "credibility", "traceable", "traceability", "source", "sources", "reader can follow",
+          "where it came from", "follow the chain", "evidence chain", "documented source", "usable source",
+          "verify the source", "track the source"
+        ]
+      }
+    ];
+
+    const beginBtn = document.getElementById("beginBtn");
+    const introScreen = document.getElementById("introScreen");
+    const activityScreen = document.getElementById("activityScreen");
+
+    const caseTitle = document.getElementById("caseTitle");
+    const casePrompt = document.getElementById("casePrompt");
+    const optionsEl = document.getElementById("options");
+    const caseStatus = document.getElementById("caseStatus");
+    const feedbackEl = document.getElementById("feedback");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+
+    const logPanel = document.getElementById("logPanel");
+    const noteField = document.getElementById("noteField");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const verifyBox = document.getElementById("verifyBox");
+    const scoreLine = document.getElementById("scoreLine");
+    const diagnosticGrid = document.getElementById("diagnosticGrid");
+    const verifyMessage = document.getElementById("verifyMessage");
+    const revisionNote = document.getElementById("revisionNote");
+    const modelBox = document.getElementById("modelBox");
+    const annotationBox = document.getElementById("annotationBox");
+    const transferBox = document.getElementById("transferBox");
+
+    const badgeCard = document.getElementById("badgeCard");
+    const badgeTitle = document.getElementById("badgeTitle");
+    const badgeSub = document.getElementById("badgeSub");
+
+    let currentCase = 0;
+    let completedCases = 0;
+    let selectedIndex = null;
+    let lockedCurrentCase = false;
+
+    beginBtn.addEventListener("click", () => {
+      introScreen.classList.remove("active");
+      activityScreen.classList.add("active");
+      renderCase();
+      updateProgress();
+    });
+
+    function renderCase() {
+      const c = cases[currentCase];
+      selectedIndex = null;
+      lockedCurrentCase = false;
+
+      caseTitle.textContent = c.title;
+      caseStatus.textContent = "Active";
+
+      casePrompt.innerHTML = `
+        <div class="case-structure">
+          <div class="case-row">
+            <div class="case-row-label">Situation</div>
+            <p>${c.prompt.situation}</p>
+          </div>
+          <div class="case-row">
+            <div class="case-row-label">What the student wrote</div>
+            <p>${c.prompt.written}</p>
+          </div>
+          <div class="case-row question-row">
+            <div class="case-row-label">Question</div>
+            <p><strong>${c.prompt.question}</strong></p>
+          </div>
+        </div>
+      `;
+
+      optionsEl.innerHTML = "";
+      c.options.forEach((opt, i) => {
+        const option = document.createElement("div");
+        option.className = "option";
+        option.innerHTML = `
+          <div class="option-letter">${String.fromCharCode(65 + i)}</div>
+          <div>${opt}</div>
+        `;
+        option.addEventListener("click", () => {
+          if (lockedCurrentCase) return;
+          document.querySelectorAll(".option").forEach(el => el.classList.remove("selected"));
+          option.classList.add("selected");
+          selectedIndex = i;
+        });
+        optionsEl.appendChild(option);
+      });
+
+      feedbackEl.className = "feedback";
+      feedbackEl.innerHTML = "";
+      nextBtn.classList.add("hidden");
+    }
+
+    function updateProgress(final = false) {
+      const total = cases.length;
+      const done = final ? total : completedCases;
+      progressText.textContent = `${done} of ${total} cases completed`;
+      progressFill.style.width = `${(done / total) * 100}%`;
+    }
+
+    function renderCorrectFeedback(c) {
+      const hasExample = !!c.strongerVersion;
+
+      feedbackEl.className = "feedback show correct";
+      feedbackEl.innerHTML = `
+        <div class="title">✓ Correct Assessment</div>
+        <p><strong>Rationale:</strong> ${c.rationale}</p>
+        <p><strong>Professional implication:</strong> ${c.implication}</p>
+        <p>${c.stabilizer}</p>
+        ${hasExample ? `
+          <div class="feedback-example">
+            <div class="example-label">Stronger version</div>
+            <p>${c.strongerVersion}</p>
+            <p class="example-why"><strong>Why this works better:</strong> ${c.strongerWhy}</p>
+          </div>
+        ` : ``}
+      `;
+    }
+
+    function renderIncorrectFeedback(c) {
+      const hasExample = !!c.strongerVersion;
+
+      feedbackEl.className = "feedback show incorrect";
+      feedbackEl.innerHTML = `
+        <div class="title">✗ Reassessment Needed</div>
+        <p>${c.incorrectFeedback}</p>
+        ${hasExample ? `
+          <div class="feedback-example">
+            <div class="example-label">Stronger version</div>
+            <p>${c.strongerVersion}</p>
+            <p class="example-why"><strong>Why this works better:</strong> ${c.strongerWhy}</p>
+          </div>
+        ` : ``}
+      `;
+    }
+
+    checkBtn.addEventListener("click", () => {
+      if (selectedIndex === null || lockedCurrentCase) return;
+
+      const c = cases[currentCase];
+      const correct = selectedIndex === c.correct;
+
+      feedbackEl.classList.add("show");
+
+      if (correct) {
+        lockedCurrentCase = true;
+        renderCorrectFeedback(c);
+        caseStatus.textContent = "Reviewed";
+        nextBtn.classList.remove("hidden");
+      } else {
+        renderIncorrectFeedback(c);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      completedCases++;
+      currentCase++;
+
+      if (currentCase < cases.length) {
+        renderCase();
+        updateProgress();
+      } else {
+        updateProgress(true);
+        showLogPanel();
+      }
+    });
+
+    function showLogPanel() {
+      caseTitle.textContent = "All Cases Completed";
+      casePrompt.innerHTML = `
+        <div class="case-structure">
+          <div class="case-row question-row">
+            <div class="case-row-label">Next Step</div>
+            <p><strong>Proceed to the Evidence Stewardship Note below.</strong></p>
+          </div>
+        </div>
+      `;
+      optionsEl.innerHTML = "";
+      feedbackEl.className = "feedback";
+      feedbackEl.innerHTML = "";
+      checkBtn.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+      caseStatus.textContent = "Complete";
+      logPanel.classList.add("show");
+    }
+
+    function normalizeText(text) {
+      return text
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function includesAny(text, terms) {
+      return terms.some(term => text.includes(term));
+    }
+
+    function renderRevisionTargets(results) {
+      const failed = results.filter(r => !r.pass).map(r => r.label);
+      if (!failed.length) {
+        revisionNote.classList.add("hidden");
+        revisionNote.innerHTML = "";
+        return;
+      }
+
+      revisionNote.classList.remove("hidden");
+      revisionNote.innerHTML = `
+        <strong>You are close.</strong> Revise your note to address: ${failed.join("; ")}.
+      `;
+    }
+
+    verifyBtn.addEventListener("click", () => {
+      const text = normalizeText(noteField.value.trim());
+      if (!text) return;
+
+      const results = competencyChecks.map(item => ({
+        label: item.label,
+        pass: includesAny(text, item.terms)
+      }));
+
+      const score = results.filter(r => r.pass).length;
+      const percent = Math.round((score / competencyChecks.length) * 100);
+
+      verifyBox.classList.add("show");
+      diagnosticGrid.innerHTML = "";
+      revisionNote.classList.add("hidden");
+      revisionNote.innerHTML = "";
+
+      scoreLine.textContent = `Competency Score: ${score}/4 (${percent}%)`;
+
+      results.forEach(r => {
+        const box = document.createElement("div");
+        box.className = `diag ${r.pass ? "pass" : "fail"}`;
+        box.innerHTML = `
+          <span class="diag-symbol">${r.pass ? "✓" : "✗"}</span>
+          <span>${r.label}</span>
+        `;
+        diagnosticGrid.appendChild(box);
+      });
+
+      if (score >= 3) {
+        verifyMessage.innerHTML = `<strong>Threshold met.</strong> Your note shows the core functions of evidence stewardship in healthcare writing.`;
+        badgeCard.classList.add("earned");
+        badgeTitle.textContent = "Evidence Steward Certification";
+        badgeSub.textContent = "Competency verified. Module 6 complete.";
+        modelBox.classList.add("show");
+        annotationBox.classList.add("show");
+        transferBox.classList.add("show");
+        revisionNote.classList.add("hidden");
+        revisionNote.innerHTML = "";
+      } else {
+        verifyMessage.innerHTML = `<strong>Threshold not yet met.</strong> Revise and resubmit.`;
+        renderRevisionTargets(results);
+        modelBox.classList.remove("show");
+        annotationBox.classList.remove("show");
+        transferBox.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>
